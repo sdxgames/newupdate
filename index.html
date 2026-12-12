@@ -3,125 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SDX GAMES - Play Your Favourite Games</title>
-
+<title>SDX GAMES - Indian Car & Tractor Games</title>
+<meta name="description" content="Explore the best Indian car driving, tractor simulator and farming games at SDX GAMES.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#080d18;color:white;font-family:Arial,sans-serif}
-header{background:#111827;padding:18px 15px;border-bottom:2px solid #ffc400}
+body{background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{background:#111827;padding:17px 15px;border-bottom:2px solid #ffc400;position:sticky;top:0;z-index:10}
 .logo{font-size:25px;font-weight:bold;color:#ffc400}
-.logo span{color:white}
-.hero{text-align:center;padding:40px 15px 25px}
-.hero h1{font-size:34px;color:#ffc400;margin-bottom:12px}
-.hero p{color:#bbb;font-size:14px;line-height:1.6}
+.logo span{color:#fff}
+.hero{text-align:center;padding:42px 15px 28px;background:linear-gradient(140deg,#111c30,#080d18)}
+.hero h1{font-size:35px;color:#ffc400;margin-bottom:12px}
+.hero p{color:#bbb;font-size:14px;line-height:1.7}
 .stats{display:flex;justify-content:center;gap:35px;margin-top:25px}
 .stats h2{color:#ffc400;font-size:23px}
 .stats p{font-size:12px;color:#aaa;margin-top:5px}
-.container{padding:20px 12px;max-width:850px;margin:auto}
-.heading{text-align:center;font-size:24px;margin:15px 0 20px}
+.container{padding:22px 13px;max-width:950px;margin:auto}
+.heading{text-align:center;font-size:25px;margin:14px 0 20px}
 .heading span{color:#ffc400}
-.search{width:100%;padding:14px;border:1px solid #333;border-radius:8px;background:#151e2e;color:white;font-size:15px;margin-bottom:22px}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:#151e2e;border:1px solid #283448;border-radius:10px;overflow:hidden}
-.thumb{height:115px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#25334b,#101827);position:relative}
-.badge{position:absolute;top:8px;left:8px;background:#ffc400;color:#111;padding:5px 8px;font-size:10px;font-weight:bold;border-radius:4px}
+.search{width:100%;padding:14px;border:1px solid #333;border-radius:8px;background:#151e2e;color:white;font-size:15px;margin-bottom:15px}
+.filters{display:flex;gap:9px;overflow-x:auto;padding-bottom:15px}
+.filters button{white-space:nowrap;padding:9px 15px;border:1px solid #344056;background:#151e2e;color:#ddd;border-radius:20px}
+.filters button.active{background:#ffc400;color:#111;border-color:#ffc400;font-weight:bold}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:#151e2e;border:1px solid #283448;border-radius:11px;overflow:hidden;transition:.2s;cursor:pointer}
+.card:active{transform:scale(.98)}
+.thumb{height:135px;background:#202d40;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#202d40,#151e2e)}
+.badge{position:absolute;top:8px;left:8px;background:#ffc400;color:#111;padding:5px 8px;font-size:10px;font-weight:bold;border-radius:4px;z-index:2}
 .info{padding:12px}
-.info h3{font-size:14px;min-height:34px;line-height:1.4}
+.info h3{font-size:14px;min-height:38px;line-height:1.4}
 .info p{font-size:11px;color:#aaa;margin:7px 0}
-.info button,.back{width:100%;padding:10px;background:#ffc400;color:#111;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:8px}
-#details{display:none;padding:20px 15px;max-width:700px;margin:auto}
-.detail-thumb{height:180px;border-radius:10px;background:linear-gradient(135deg,#25334b,#101827);display:flex;align-items:center;justify-content:center;font-size:65px;margin:20px 0}
+.info button,.back,.download{width:100%;padding:11px;background:#ffc400;color:#111;border:0;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:8px}
+#details{display:none;padding:20px 15px;max-width:720px;margin:auto}
+.detail-thumb{height:220px;border-radius:12px;overflow:hidden;margin:20px 0;background:#202d40}
+.detail-thumb img{width:100%;height:100%;object-fit:cover}
 #details h2{color:#ffc400;margin:15px 0}
 #details p{color:#ccc;line-height:1.7;margin:10px 0}
+#details h3{margin-top:20px;color:#ffc400}
+.detail-meta{color:#aaa;font-size:13px}
+.download{display:block;text-align:center;text-decoration:none}
 footer{text-align:center;color:#777;padding:30px 10px;font-size:12px}
-@media(max-width:350px){.games{gap:8px}.info{padding:9px}.thumb{height:95px}}
+/* Ad area */
+.ad{margin:0 0 18px;text-align:center}
+.ad small{display:block;font-size:10px;color:#777;margin-bottom:6px;letter-spacing:1px}
+@media(max-width:350px){.games{gap:8px}.info{padding:9px}.thumb{height:105px}}
 </style>
 </head>
-
 <body>
+
 <header>
 <div class="logo">SDX<span>.GAMES</span></div>
 </header>
 
 <section class="hero" id="home">
 <h1>SDX GAMES</h1>
-<p>Welcome to SDX Games<br>Discover and explore your favourite games!</p>
+<p>Welcome to SDX Games<br>Discover Indian Car Driving and Tractor Simulator Games!</p>
 <div class="stats">
-<div><h2>04+</h2><p>Games</p></div>
+<div><h2>10+</h2><p>Games</p></div>
 <div><h2>100%</h2><p>Entertainment</p></div>
 <div><h2>FREE</h2><p>Access</p></div>
 </div>
 </section>
 
 <main class="container" id="gameSection">
+
+<!-- AD: in-page ad (script and container must stay together) -->
+<div class="ad">
+<small>ADVERTISEMENT</small>
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/737fc075813a28de00a622bdff53e4ba"></script>
+<div id="container-737fc075813a28de00a622bdff53e4ba"></div>
+</div>
+
 <h2 class="heading">Choose a <span>Game</span></h2>
-<input class="search" id="search" placeholder="Search your favourite game..." oninput="searchGames()">
+<input class="search" id="search" placeholder="Search your favourite game..." oninput="filterGames()">
+
+<div class="filters">
+<button class="active" onclick="setCategory('All',this)">All Games</button>
+<button onclick="setCategory('Car',this)">Car Games</button>
+<button onclick="setCategory('Tractor',this)">Tractor Games</button>
+</div>
 
 <div class="games" id="gamesList"></div>
 </main>
 
 <section id="details">
 <button class="back" onclick="goBack()">← Back to Games</button>
-<div class="detail-thumb" id="detailIcon">🎮</div>
+<div class="detail-thumb"><img id="detailImage" src="" alt="Game image" referrerpolicy="no-referrer" onerror="detailFail(this)"></div>
 <h2 id="detailName"></h2>
-<p id="detailCategory"></p>
+<p class="detail-meta" id="detailCategory"></p>
 <h3>About This Game</h3>
 <p id="detailAbout"></p>
 <h3>Developer</h3>
 <p id="detailDeveloper"></p>
-<button class="back" id="downloadBtn">DOWNLOAD GAME</button>
+<a class="download" id="downloadBtn" href="#" target="_blank" rel="noopener">DOWNLOAD GAME</a>
 </section>
 
 <footer>© 2026 SDX GAMES. All Rights Reserved.</footer>
 
 <script>
-const games=[
-{name:"Indian Deshi Life Simulator 3D",category:"Simulation Game",icon:"🚜",badge:"HOT",developer:"Game Developer",about:"Explore an Indian village life simulation game.",link:"#"},
-{name:"Indian Vehicles Simulator 3D",category:"Driving Simulator",icon:"🚙",badge:"NEW",developer:"AN Gaming Studio",about:"Explore Indian vehicles and enjoy the driving simulator experience.",link:"#"},
-{name:"Indian Royal Life Simulator 3D",category:"Simulation Game",icon:"👑",badge:"HOT",developer:"Game Developer",about:"Explore the world of Indian royal life simulation.",link:"#"},
-{name:"Bus Simulator India",category:"Bus Simulation",icon:"🚌",badge:"NEW",developer:"Game Developer",about:"Enjoy a bus driving simulation experience.",link:"#"}
+/* Smartlinks: har game click par ek-ek karke rotate hote hain */
+const smartlinks=[
+"https://asiafilm.org/4/ee0a3cc8c937bded888aa8e937095324",
+"https://asiafilm.org/4/9fcc1969e9a6f25e18272dc774f119fa",
+"https://arwf.org/4/1a98811cde6349b22f7b016a9ed06725"
 ];
+let slIndex=0;
+function openSmartlink(){
+const url=smartlinks[slIndex%smartlinks.length];
+slIndex++;
+try{window.open(url,"_blank","noopener");}catch(e){}
+}
+
+/* image = game icon (card), shot = real gameplay screenshot (detail page) */
+const games=[
+{
+name:"Indian Vehicles Simulator 3D",
+category:"Car",
+type:"Driving Simulator",
+developer:"AN Gaming Studio",
+badge:"HOT",
+image:"https://play-lh.googleusercontent.com/j7ZhzUkXIZgZkrZPF1UBYm_2anxygXQTYF5mt-rG0A82F4E720LRHrVLYGE6HdxIAWNSyiKxb-HcF_hWiZluCaw=w480-h480",
+shot:"https://play-lh.googleusercontent.com/B4Tcx8fwEnQLHwt4ZKJM2r-doxTv9T7JM-ECX_hGSVewX_yeh6Zau43Hg_rmubN7gppaNljWBfIfakRo1lVG=w800-h450",
+about:"Explore a large Indian vehicle simulation world with cars, bikes, tractors, trucks, buses, cranes and harvesters. The game includes city, village, farming, desert and mountain maps. Enjoy vehicle customization, weather changes, traffic, mud and Tochan modes.",
+link:"https://play.google.com/store/apps/details?id=com.ANGamingStudio.IndianVehiclesSimulator3d"
+},
+{
+name:"Indian Desi Life Simulator 3D",
+category:"Car",
+type:"Village Life Simulation",
+developer:"Rk Gaming Studio",
+badge:"HOT",
+image:"https://play-lh.googleusercontent.com/C2snMQVR2mkWuA6QJ970rW1rDdbB3vXuIDpnXEPAEcC3PyF9WTKM54TCwVClfeFKxz97-vnBi7FQEhe5cDsBPBw=w480-h480",
+shot:"https://play-lh.googleusercontent.com/pcsb/AEecphbN3Q1X61pIPWCksx9g4b664u6Q31Tqrv8ovxmhQvVn-x1dnLSmWvVtrXFRB7fpqppDgEiEsBvVMHRq0CU0OvSX4TkSon0=w800-h450",
+about:"Explore Indian village and city environments with cars, tractors, trucks, JCB and trolleys. The game includes farming maps, crop harvesting, trolley tournaments, vehicle customization, Tochan mode and different activities around village life.",
+link:"https://play.google.com/store/apps/details?id=com.rkgamingstudio.indianlifesimulator3d"
+},
+{
+name:"Car Simulator: Indian Drive",
+category:"Car",
+type:"Car Driving Simulator",
+developer:"C2T Joybase Simulator",
+badge:"NEW",
+image:"https://play-lh.googleusercontent.com/6OEJ9kwijl5jPmbFvBB49LkuJRIZuKK2WqaQbMe13lgdUP_kb9FXPJh9gmOPXb4L-gqmCrK_uvI-j7wUv3cF=w480-h480",
+shot:"https://play-lh.googleusercontent.com/EvrLicXlGeJBJFKTpqBkc29HYA_oV_Y9YKHITEzKg0LyD67-BPOEMdxhz4pINmdwUOaA6l6qt6Mijqrd0_G0yew=w800-h450",
+about:"Drive through Indian-style city streets, highways and countryside roads. Explore open areas, handle traffic, enjoy car physics and switch between cars and local vehicles such as auto rickshaws.",
+link:"https://play.google.com/store/apps/details?id=com.openworld.carsimulatorct"
+},
+{
+name:"Indian Car Driving Simulator",
+category:"Car",
+type:"Open World Driving",
+developer:"Faijan Gaming Studio",
+badge:"NEW",
+image:"https://play-lh.googleusercontent.com/tZwgsQXNl5ubXc1AGxwqY3qN2hu3G8KusbxOHjBl0vNyCt8zn5LpuXL3EjF5_wH81lU2NbgZoplhh-WWEqfbnYg=w480-h480",
+about:"Enjoy an open-world city driving experience with luxury cars and SUVs. Features include realistic driving physics, smooth mobile controls, multiple camera angles, highways, drifting and free-roam driving.",
+link:"https://play.google.com/store/apps/details?id=com.TheLastSurvivor06"
+},
+{
+name:"Indian Simulator Legend 3D",
+category:"Car",
+type:"Open World Simulator",
+developer:"Kunal Poswal",
+badge:"NEW",
+image:"https://play-lh.googleusercontent.com/t3Ms4KjEKOE3BVoNg6_dN5D0Hr6RiJpCaDwwsTxzDbATu8noHpGifRhbm9fZWr7DEzkIS_iwiv7Gz2q2yMK-LA=w480-h480",
+shot:"https://play-lh.googleusercontent.com/D7s0ysohYar5W2_LU3noekY79hRYuUi0-4KOfEdj2x3Vvd95qzT9pVPU6xUa2NE2m9vynOe9KbvSs7Bs6S3qIg=w800-h450",
+about:"Explore an open-world driving environment with more than 40 vehicles, including cars, SUVs and sports cars. Visit city roads, highways, stunt arenas and off-road locations while enjoying driving challenges.",
+link:"https://play.google.com/store/apps/details?id=com.kunal.indiansimulatorlegend3D"
+},
+{
+name:"Indian Tractor Simulator",
+category:"Tractor",
+type:"Tractor Simulation",
+developer:"PIXEL XYZ GAMES",
+badge:"HOT",
+image:"https://play-lh.googleusercontent.com/2Lb7PMix2Dw-vY9GeNSYydIdSXVAInqhezlL374ZF3Tq_SteRGVi2_CchJbdJcjnRUT3UQVC4KkfyfS2WfDgq7g=w480-h480",
+about:"Drive 18 different tractors from multiple brands. Complete cargo transport activities, explore off-road areas and experience tractor driving with realistic physics and easy controls.",
+link:"https://play.google.com/store/apps/details?id=com.PixelXYZGames.IndianTractorSimulator"
+},
+{
+name:"Indian Tractor Simulator 2",
+category:"Tractor",
+type:"Tractor Driving",
+developer:"PIXEL XYZ GAMES",
+badge:"HOT",
+image:"https://play-lh.googleusercontent.com/ar2S8P8a7rPQppqPglCdepIFruJZKLGftAugtUtJ34Mo4S2e2EQw9awoW_pfSm_RC92oxZRQjZQL-EBAtCFux_E=w480-h480",
+about:"Drive Indian tractors and customize them as you like. The game includes cage-wheel tractors, different trolley types including double trolleys, and 4x2 and 4x4 tractor options.",
+link:"https://play.google.com/store/apps/details?id=com.pixelxyzgames.IndianTractorSimulator2"
+},
+{
+name:"Indian Tractor Simulator Game",
+category:"Tractor",
+type:"Tractor Simulator",
+developer:"Byteraft Studios",
+badge:"NEW",
+image:"https://play-lh.googleusercontent.com/_wF23_QD4ejWAVkM3x3Wccz1hz0WoUZR3ntqGD9klxpU_CZZ99Iw1-Stdwfa5yuKDX7K-SlZS68eM3QpAXNgxQ=w480-h480",
+about:"Drive multiple tractors and customize them with wheel rings, roof lights, exhaust pipes, horns, bumpers and Indian flags. Explore off-road routes and construction sites.",
+link:"https://play.google.com/store/apps/details?id=com.ByteRaft.IndianTractorSimulator3D"
+},
+{
+name:"Indian Tractor Farming Game",
+category:"Tractor",
+type:"Farming Simulator",
+developer:"Software District",
+badge:"NEW",
+image:"https://play-lh.googleusercontent.com/iY-hbl-ptilTcWisNpEH2eOzt28ArSZ5vlMnsIdoPzjLihn0Gp2grN9KJs9CxnBJESCqQljMOPcqg87dV26aIA=w480-h480",
+about:"Experience Indian farming with tractors such as the 5911, Swaraj 855, Arjun Novo, Mahindra, Sonalika and John Deere. Play farming activities, tractor Tochan, trolley transport and free-roam village driving.",
+link:"https://play.google.com/store/apps/details?id=com.softwaredistrict.tractor.simulator.games"
+},
+{
+name:"Indian Farming Simulator",
+category:"Tractor",
+type:"Farming Simulation",
+developer:"PIXEL XYZ GAMES",
+badge:"NEW",
+image:"https://play-lh.googleusercontent.com/EsfKNLBnzuoOktZvCMhlvh4YzxwP7sBaZ1xYm2zA8AmTxJGArfjHOoTpEy8hHBHIZD4CBh-dwZmPRTQ5fajJdw=w480-h480",
+about:"Experience Indian farming through multiple branded harvesters. Operate harvesting machines and explore a farming simulation focused on realistic harvester animations and working systems.",
+link:"https://play.google.com/store/apps/details?id=com.PIXELXYZGAMES.IndianFarmingSimulator"
+}
+];
+
+let currentCategory="All";
+
+function imgFail(el){
+const d=document.createElement("div");
+d.className="ph";
+d.textContent="🎮";
+el.replaceWith(d);
+}
+
+function detailFail(el){
+const fb=el.dataset.fb;
+if(!el.getAttribute("src")){return;}
+if(fb && el.src!==fb){el.src=fb;}else{el.style.visibility="hidden";}
+}
 
 function showGames(list){
 const box=document.getElementById("gamesList");
 box.innerHTML="";
-list.forEach((g)=>{
+if(!list.length){
+box.innerHTML='<p style="color:#aaa;text-align:center;grid-column:1/-1">No games found.</p>';
+return;
+}
+list.forEach(g=>{
 const index=games.indexOf(g);
 box.innerHTML+=`
-<div class="card">
-<div class="thumb"><span class="badge">${g.badge}</span>${g.icon}</div>
+<div class="card" onclick="openGame(${index})">
+<div class="thumb">
+<span class="badge">${g.badge}</span>
+<img src="${g.image}" alt="${g.name}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">
+</div>
 <div class="info">
 <h3>${g.name}</h3>
-<p>${g.category}</p>
-<button onclick="openGame(${index})">CLICK</button>
+<p>${g.type}</p>
+<button type="button">VIEW DETAILS</button>
 </div>
 </div>`;
 });
 }
-function searchGames(){
+
+function filterGames(){
 const q=document.getElementById("search").value.toLowerCase();
-showGames(games.filter(g=>g.name.toLowerCase().includes(q)));
+showGames(games.filter(g=>
+g.name.toLowerCase().includes(q) &&
+(currentCategory==="All" || g.category===currentCategory)
+));
 }
+
+function setCategory(category,button){
+currentCategory=category;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+filterGames();
+}
+
 function openGame(i){
+/* 1) Click par pehle smartlink (new tab) */
+openSmartlink();
+
+/* 2) Is tab me game details khul jati hai */
 const g=games[i];
 document.getElementById("gameSection").style.display="none";
 document.getElementById("home").style.display="none";
 document.getElementById("details").style.display="block";
-document.getElementById("detailIcon").innerText=g.icon;
+const img=document.getElementById("detailImage");
+img.style.visibility="visible";
+img.dataset.fb=g.image;
+img.src=g.shot||g.image;
+img.alt=g.name;
 document.getElementById("detailName").innerText=g.name;
-document.getElementById("detailCategory").innerText=g.category;
+document.getElementById("detailCategory").innerText=g.type+" • "+g.category+" Game";
 document.getElementById("detailAbout").innerText=g.about;
 document.getElementById("detailDeveloper").innerText=g.developer;
-document.getElementById("downloadBtn").onclick=()=>{if(g.link!=="#")window.open(g.link,"_blank");else alert("Download link will be added soon.");};
+document.getElementById("downloadBtn").href=g.link;
 window.scrollTo(0,0);
 }
+
 function goBack(){
 document.getElementById("details").style.display="none";
 document.getElementById("gameSection").style.display="block";
 document.getElementById("home").style.display="block";
 window.scrollTo(0,0);
 }
+
 showGames(games);
 </script>
+
+<!-- Ad scripts (agar inse popup/redirect aaye to ye 2 lines hata do) -->
+<script data-cfasync="false" src="https://afders.org/1/825a13a0c72f7fe7d03dc9bd5ce9c2a9"></script>
+<script data-cfasync="false" src="https://bicea.org/14/a276883d3e62fbdd1775aa1c240d1306"></script>
 </body>
 </html>
