@@ -68,13 +68,6 @@ footer{text-align:center;color:#777;padding:30px 10px;font-size:12px}
 
 <main class="container" id="gameSection">
 
-<!-- AD: in-page ad (script and container must stay together) -->
-<div class="ad">
-<small>ADVERTISEMENT</small>
-<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/737fc075813a28de00a622bdff53e4ba"></script>
-<div id="container-737fc075813a28de00a622bdff53e4ba"></div>
-</div>
-
 <h2 class="heading">Choose a <span>Game</span></h2>
 <input class="search" id="search" placeholder="Search your favourite game..." oninput="filterGames()">
 
@@ -85,6 +78,22 @@ footer{text-align:center;color:#777;padding:30px 10px;font-size:12px}
 </div>
 
 <div class="games" id="gamesList"></div>
+
+<!-- ADS 1 & 2: pehle 4 games ke niche -->
+<div class="ad" style="margin:20px 0">
+<small>ADVERTISEMENT</small>
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/737fc075813a28de00a622bdff53e4ba"></script>
+<div id="container-737fc075813a28de00a622bdff53e4ba"></div>
+<script data-cfasync="false" src="https://afders.org/1/825a13a0c72f7fe7d03dc9bd5ce9c2a9"></script>
+</div>
+
+<div class="games" id="gamesList2"></div>
+
+<!-- AD 3: sabse last me (saare games ke baad) -->
+<div class="ad" style="margin:24px 0 0">
+<small>ADVERTISEMENT</small>
+<script data-cfasync="false" src="https://bicea.org/14/a276883d3e62fbdd1775aa1c240d1306"></script>
+</div>
 </main>
 
 <section id="details">
@@ -238,16 +247,9 @@ if(!el.getAttribute("src")){return;}
 if(fb && el.src!==fb){el.src=fb;}else{el.style.visibility="hidden";}
 }
 
-function showGames(list){
-const box=document.getElementById("gamesList");
-box.innerHTML="";
-if(!list.length){
-box.innerHTML='<p style="color:#aaa;text-align:center;grid-column:1/-1">No games found.</p>';
-return;
-}
-list.forEach(g=>{
+function cardHtml(g){
 const index=games.indexOf(g);
-box.innerHTML+=`
+return `
 <div class="card" onclick="openGame(${index})">
 <div class="thumb">
 <span class="badge">${g.badge}</span>
@@ -259,6 +261,20 @@ box.innerHTML+=`
 <button type="button">VIEW DETAILS</button>
 </div>
 </div>`;
+}
+
+/* pehle 4 games upar wali list me, baaki ads ke baad wali list me */
+function showGames(list){
+const box1=document.getElementById("gamesList");
+const box2=document.getElementById("gamesList2");
+box1.innerHTML="";
+box2.innerHTML="";
+if(!list.length){
+box1.innerHTML='<p style="color:#aaa;text-align:center;grid-column:1/-1">No games found.</p>';
+return;
+}
+list.forEach((g,pos)=>{
+if(pos<4){box1.innerHTML+=cardHtml(g);}else{box2.innerHTML+=cardHtml(g);}
 });
 }
 
@@ -309,8 +325,5 @@ window.scrollTo(0,0);
 showGames(games);
 </script>
 
-<!-- Ad scripts (agar inse popup/redirect aaye to ye 2 lines hata do) -->
-<script data-cfasync="false" src="https://afders.org/1/825a13a0c72f7fe7d03dc9bd5ce9c2a9"></script>
-<script data-cfasync="false" src="https://bicea.org/14/a276883d3e62fbdd1775aa1c240d1306"></script>
 </body>
 </html>
