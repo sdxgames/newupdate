@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDX GAMES - Play Your Favourite Games</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:#111827;padding:18px 15px;border-bottom:2px solid #ffc400}
+.logo{font-size:25px;font-weight:bold;color:#ffc400}
+.logo span{color:white}
+.hero{text-align:center;padding:40px 15px 25px}
+.hero h1{font-size:34px;color:#ffc400;margin-bottom:12px}
+.hero p{color:#bbb;font-size:14px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:35px;margin-top:25px}
+.stats h2{color:#ffc400;font-size:23px}
+.stats p{font-size:12px;color:#aaa;margin-top:5px}
+.container{padding:20px 12px;max-width:850px;margin:auto}
+.heading{text-align:center;font-size:24px;margin:15px 0 20px}
+.heading span{color:#ffc400}
+.search{width:100%;padding:14px;border:1px solid #333;border-radius:8px;background:#151e2e;color:white;font-size:15px;margin-bottom:22px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#151e2e;border:1px solid #283448;border-radius:10px;overflow:hidden}
+.thumb{height:115px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#25334b,#101827);position:relative}
+.badge{position:absolute;top:8px;left:8px;background:#ffc400;color:#111;padding:5px 8px;font-size:10px;font-weight:bold;border-radius:4px}
+.info{padding:12px}
+.info h3{font-size:14px;min-height:34px;line-height:1.4}
+.info p{font-size:11px;color:#aaa;margin:7px 0}
+.info button,.back{width:100%;padding:10px;background:#ffc400;color:#111;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:8px}
+#details{display:none;padding:20px 15px;max-width:700px;margin:auto}
+.detail-thumb{height:180px;border-radius:10px;background:linear-gradient(135deg,#25334b,#101827);display:flex;align-items:center;justify-content:center;font-size:65px;margin:20px 0}
+#details h2{color:#ffc400;margin:15px 0}
+#details p{color:#ccc;line-height:1.7;margin:10px 0}
+footer{text-align:center;color:#777;padding:30px 10px;font-size:12px}
+@media(max-width:350px){.games{gap:8px}.info{padding:9px}.thumb{height:95px}}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">SDX<span>.GAMES</span></div>
+</header>
+
+<section class="hero" id="home">
+<h1>SDX GAMES</h1>
+<p>Welcome to SDX Games<br>Discover and explore your favourite games!</p>
+<div class="stats">
+<div><h2>04+</h2><p>Games</p></div>
+<div><h2>100%</h2><p>Entertainment</p></div>
+<div><h2>FREE</h2><p>Access</p></div>
+</div>
+</section>
+
+<main class="container" id="gameSection">
+<h2 class="heading">Choose a <span>Game</span></h2>
+<input class="search" id="search" placeholder="Search your favourite game..." oninput="searchGames()">
+
+<div class="games" id="gamesList"></div>
+</main>
+
+<section id="details">
+<button class="back" onclick="goBack()">← Back to Games</button>
+<div class="detail-thumb" id="detailIcon">🎮</div>
+<h2 id="detailName"></h2>
+<p id="detailCategory"></p>
+<h3>About This Game</h3>
+<p id="detailAbout"></p>
+<h3>Developer</h3>
+<p id="detailDeveloper"></p>
+<button class="back" id="downloadBtn">DOWNLOAD GAME</button>
+</section>
+
+<footer>© 2026 SDX GAMES. All Rights Reserved.</footer>
+
+<script>
+const games=[
+{name:"Indian Deshi Life Simulator 3D",category:"Simulation Game",icon:"🚜",badge:"HOT",developer:"Game Developer",about:"Explore an Indian village life simulation game.",link:"#"},
+{name:"Indian Vehicles Simulator 3D",category:"Driving Simulator",icon:"🚙",badge:"NEW",developer:"AN Gaming Studio",about:"Explore Indian vehicles and enjoy the driving simulator experience.",link:"#"},
+{name:"Indian Royal Life Simulator 3D",category:"Simulation Game",icon:"👑",badge:"HOT",developer:"Game Developer",about:"Explore the world of Indian royal life simulation.",link:"#"},
+{name:"Bus Simulator India",category:"Bus Simulation",icon:"🚌",badge:"NEW",developer:"Game Developer",about:"Enjoy a bus driving simulation experience.",link:"#"}
+];
+
+function showGames(list){
+const box=document.getElementById("gamesList");
+box.innerHTML="";
+list.forEach((g)=>{
+const index=games.indexOf(g);
+box.innerHTML+=`
+<div class="card">
+<div class="thumb"><span class="badge">${g.badge}</span>${g.icon}</div>
+<div class="info">
+<h3>${g.name}</h3>
+<p>${g.category}</p>
+<button onclick="openGame(${index})">CLICK</button>
+</div>
+</div>`;
+});
+}
+function searchGames(){
+const q=document.getElementById("search").value.toLowerCase();
+showGames(games.filter(g=>g.name.toLowerCase().includes(q)));
+}
+function openGame(i){
+const g=games[i];
+document.getElementById("gameSection").style.display="none";
+document.getElementById("home").style.display="none";
+document.getElementById("details").style.display="block";
+document.getElementById("detailIcon").innerText=g.icon;
+document.getElementById("detailName").innerText=g.name;
+document.getElementById("detailCategory").innerText=g.category;
+document.getElementById("detailAbout").innerText=g.about;
+document.getElementById("detailDeveloper").innerText=g.developer;
+document.getElementById("downloadBtn").onclick=()=>{if(g.link!=="#")window.open(g.link,"_blank");else alert("Download link will be added soon.");};
+window.scrollTo(0,0);
+}
+function goBack(){
+document.getElementById("details").style.display="none";
+document.getElementById("gameSection").style.display="block";
+document.getElementById("home").style.display="block";
+window.scrollTo(0,0);
+}
+showGames(games);
+</script>
+</body>
+</html>
