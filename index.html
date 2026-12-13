@@ -137,6 +137,7 @@ const BV=[
 const games=[
 {
 name:"Bharat Vehicles Simulator 3D",
+noad:1,
 category:"Car",
 type:"Open World Simulator",
 developer:"Aman Anjana",
@@ -271,7 +272,7 @@ if(fb && el.src!==fb){el.src=fb;}else{el.style.visibility="hidden";}
 function cardHtml(g){
 const index=games.indexOf(g);
 return `
-<div class="card" onclick="openGame(${index})">
+<div class="card">
 <div class="thumb">
 <span class="badge">${g.badge}</span>
 <img src="${g.image}" alt="${g.name}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">
@@ -279,7 +280,7 @@ return `
 <div class="info">
 <h3>${g.name}</h3>
 <p>${g.type}</p>
-<button type="button">VIEW DETAILS</button>
+<button type="button" onclick="openGame(${index})">VIEW DETAILS</button>
 </div>
 </div>`;
 }
@@ -320,7 +321,7 @@ document.getElementById("detailAbout").innerText=g.about;
 document.getElementById("detailDeveloper").innerText=g.developer;
 document.getElementById("downloadBtn").href=g.link;
 window.scrollTo(0,0);
-openSmartlink(i);
+if(!g.noad)openSmartlink(i);
 }
 
 function goBack(){
@@ -333,11 +334,8 @@ window.scrollTo(0,0);
 showGames(games);
 </script>
 
-<script src="https://quge5.com/88/tag.min.js" data-zone="323672" async data-cfasync="false"></script>
-<script src="https://quge5.com/88/tag.min.js" data-zone="323671" async data-cfasync="false"></script>
 <script>(function(s){s.dataset.zone='12482270',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script>(function(s){s.dataset.zone='12482269',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script src="https://5gvci.com/act/files/tag.min.js?z=12482268" data-cfasync="false" async></script>
-<script>(function(s){s.dataset.zone='12482266',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>
