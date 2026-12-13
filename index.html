@@ -53,6 +53,7 @@ header{background:#111827;padding:17px 15px;border-bottom:2px solid #ffc400;posi
 #details h3{margin-top:20px;color:#ffc400}
 .gallery{display:flex;gap:8px;overflow-x:auto;margin:-8px 0 8px}
 .gallery img{height:70px;border-radius:8px;flex:none;border:2px solid #283448}
+.adspot{grid-column:1/-1}
 .detail-meta{color:#aaa;font-size:13px}
 .download{display:block;text-align:center;text-decoration:none}
 footer{text-align:center;color:#777;padding:30px 10px;font-size:12px}
@@ -285,8 +286,26 @@ return `
 </div>`;
 }
 
+/* 4 games ke niche ad-spot: scripts tabhi load hote hain jab user wahan tak scroll kare */
+var adsLoaded=false;
+function loadAds(box){
+if(adsLoaded)return;adsLoaded=true;
+[["323672"],["323671"]].forEach(function(a){
+var t=document.createElement("script");t.src="https://quge5.com/88/tag.min.js";t.async=true;t.dataset.zone=a[0];t.setAttribute("data-cfasync","false");box.appendChild(t);
+});
+var z=document.createElement("script");z.dataset.zone="12482266";z.src="https://al5sm.com/tag.min.js";box.appendChild(z);
+}
+var adObs="IntersectionObserver" in window?new IntersectionObserver(function(e){
+if(e[0].isIntersecting){loadAds(e[0].target);adObs.disconnect();}
+}):null;
+
 function showGames(list){
-document.getElementById("gamesList").innerHTML=list.length?list.map(cardHtml).join(""):'<p style="color:#aaa;text-align:center;grid-column:1/-1">No games found.</p>';
+var box=document.getElementById("gamesList");
+box.innerHTML=list.length?list.map(function(g,i){
+return cardHtml(g)+(i===3&&list.length>4?'<div id="adspot" class="adspot"></div>':'');
+}).join(""):'<p style="color:#aaa;text-align:center;grid-column:1/-1">No games found.</p>';
+var sp=document.getElementById("adspot");
+if(sp&&!adsLoaded){if(adObs){adObs.observe(sp);}else{loadAds(sp);}}
 }
 
 function filterGames(){
