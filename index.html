@@ -139,6 +139,7 @@ const BV=[
 const games=[
 {
 name:"Bharat Vehicles Simulator 3D",
+noad:1,
 category:"Car",
 type:"Open World Simulator",
 developer:"Aman Anjana",
@@ -322,7 +323,7 @@ document.getElementById("detailAbout").innerText=g.about;
 document.getElementById("detailDeveloper").innerText=g.developer;
 document.getElementById("downloadBtn").href=g.link;
 window.scrollTo(0,0);
-openSmartlink(i);
+if(!g.noad)openSmartlink(i);
 }
 
 function goBack(){
