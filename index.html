@@ -69,14 +69,17 @@ footer a{color:#ffc400;text-decoration:none;margin:0 4px}
 #details .head h2{margin:0 0 4px;font-size:20px;line-height:1.25}
 #details .head p{margin:2px 0}
 .dev{color:#8fa0b8;font-size:13px}
-.warn{overflow:hidden;white-space:nowrap;margin:22px 0 4px;border:1px solid #ff3b3b;border-radius:8px;background:#2a0d12;padding:9px 0}
-.warn span{display:inline-block;padding-left:100%;color:#ff3b3b;font-weight:bold;font-size:14px;animation:mv 14s linear infinite}
+.warn{overflow:hidden;white-space:nowrap;margin:10px 0 0;border:1px solid #ff3b3b;border-radius:8px;background:#2a0d12;padding:9px 0}
+.warn span{display:inline-block;padding-left:100%;color:#ff4d4d;font-weight:bold;font-size:14px;animation:mv 14s linear infinite}
 @keyframes mv{to{transform:translateX(-100%)}}
+#details .back{margin:20px 0 6px}
 .download{background:linear-gradient(90deg,#ffc400,#ff9100);font-size:16px;padding:14px;box-shadow:0 6px 18px rgba(255,196,0,.25)}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:50;align-items:center;justify-content:center}
 #lb img{max-width:100%;max-height:88vh;border-radius:6px}
 .lbn{position:absolute;top:50%;left:6px;transform:translateY(-50%);width:44px;height:64px;font-size:34px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;z-index:2}
 .lbn.r{left:auto;right:6px}
+.tags{margin-top:12px}
+.tags span{display:inline-block;background:#151e2e;border:1px solid #283448;border-radius:14px;padding:4px 10px;margin:3px 2px;font-size:11px;color:#aab4c4}
 </style>
 </head>
 <body>
@@ -110,22 +113,21 @@ footer a{color:#ffc400;text-decoration:none;margin:0 4px}
 
 <section class="seo">
 <h2>Best Indian Car &amp; Tractor Games for Android</h2>
-<p>SDX Games is a collection of popular Indian car driving games, Indian tractor simulator games and farming simulator games for Android phones. Browse open world driving simulators, village life games, Tochan (tug of war) tractor games and Indian vehicle simulators in one place.</p>
-<p>Each game page shows a short description, the developer name and a direct link to the official Google Play Store page. Games like Indian Vehicles Simulator 3D, Indian Desi Life Simulator 3D, Indian Tractor Simulator 2 and Indian Farming Simulator are listed here.</p>
-<p>Looking for a tractor wala game, gadi wala game or a desi village game? You can find Indian tractor games with Tochan and trolley modes, Indian bike and truck games, open world car games and farming games for Android here.</p>
-<p>Indian Vehicles Simulator 3D new update: recent updates added the NPC follow system, drone camera, new NPCs and new vehicles. Open the game's Google Play page from its details screen to get the latest version.</p>
+<p>SDX GAMES is your destination for the latest Indian car games, tractor games, farming simulators and driving games. Explore Indian Vehicles Simulator 3D latest updates, new features and many more exciting gaming experiences. Discover new Indian vehicle games, simulator games and gaming updates at SDX GAMES.</p>
+<div class="tags"><span>SDX GAMES</span><span>SDX GAME</span><span>SDX GAMES Website</span><span>SDX GAME Website</span><span>SDX Gaming</span><span>SDX Games Download</span><span>Indian Vehicles Simulator 3D</span><span>Indian Vehicles Simulator 3D Update</span><span>Indian Vehicles Simulator 3D Latest Update</span><span>Indian Vehicles Simulator 3D New Features</span><span>Indian Car Games</span><span>Indian Tractor Games</span><span>Indian Farming Games</span><span>Indian Truck Simulator</span><span>Indian Bus Simulator</span><span>Indian Bike Games</span><span>Indian Driving Simulator</span><span>Tractor Driving Games</span><span>Realistic Farming Games</span><span>Open World Games</span><span>Free Online Games</span><span>Android Simulator Games</span><span>Best Indian Mobile Games</span><span>New Indian Games 2026</span></div>
 </section>
 </main>
 
 <section id="details">
-<button class="back" onclick="goBack()">← Back to Games</button>
-<div class="detail-thumb" onclick="if(L.length)lbOpen(0)"><img id="detailImage" src="" alt="Game image" referrerpolicy="no-referrer" onerror="detailFail(this)"></div>
-<div class="gallery" id="gallery"></div>
 <div class="head"><img id="detailIcon" class="icon" alt="" referrerpolicy="no-referrer"><div><h2 id="detailName"></h2><p class="detail-meta" id="detailCategory"></p><p class="dev">by <span id="detailDeveloper"></span></p></div></div>
 <h3>About This Game</h3>
 <p id="detailAbout"></p>
-<div class="warn" id="warn"><span>⚠ By clicking on Download you will be redirected to a site. Please press Back.</span></div>
 <a class="download" id="downloadBtn" href="#" target="_blank" rel="noopener" onclick="return dl(this)">⬇ DOWNLOAD GAME</a>
+<div class="warn" id="warn"><span>⚠ By clicking on Download you will be redirected to a site. Please press Back.</span></div>
+<h3>Screenshots</h3>
+<div class="detail-thumb" onclick="if(L.length)lbOpen(0)"><img id="detailImage" src="" alt="Game image" referrerpolicy="no-referrer" onerror="detailFail(this)"></div>
+<div class="gallery" id="gallery"></div>
+<button class="back" onclick="goBack()">← Back to Games</button>
 </section>
 <div id="lb" onclick="lbClose()"><button class="lbn" onclick="lbGo(-1,event)">‹</button><img id="lbImg" alt="Screenshot" referrerpolicy="no-referrer"><button class="lbn r" onclick="lbGo(1,event)">›</button></div>
 
